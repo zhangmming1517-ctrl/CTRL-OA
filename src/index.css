@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Libre Baskerville", serif;
+  
+  --color-brand-primary: #0f172a; /* Deep Slate Navy */
+  --color-brand-secondary: #1e293b;
+  --color-accent-blue: #38bdf8; /* Sky Blue */
+  --color-accent-emerald: #10b981; /* Emerald */
+  --color-surface: #f8fafc;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  
+  --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 8px -1px rgba(15, 23, 42, 0.04);
+  --shadow-glass: 0 8px 32px 0 rgba(15, 23, 42, 0.06);
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  
+  @keyframes particle-flow {
+    0% { transform: translateX(-100%) skewX(-15deg); opacity: 0; }
+    50% { opacity: 0.5; }
+    100% { transform: translateX(200%) skewX(-15deg); opacity: 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased font-sans selection:bg-sky-100 selection:text-sky-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-md border border-slate-200/60 shadow-soft rounded-3xl transition-all duration-500;
+  }
+  
+  .step-indicator {
+    @apply relative flex items-center justify-center w-10 h-10 rounded-2xl border-2 transition-all duration-500 font-bold text-sm;
+  }
+  
+  .step-indicator-active {
+    @apply border-slate-900 bg-slate-900 text-white shadow-xl shadow-slate-200 scale-110;
+  }
+  
+  .step-indicator-complete {
+    @apply border-emerald-500 bg-emerald-500 text-white;
+  }
+  
+  .step-indicator-pending {
+    @apply border-slate-200 bg-white text-slate-400;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-xl shadow-slate-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .particle-container {
+    @apply absolute inset-0 pointer-events-none overflow-hidden;
+  }
+
+  .particle-line {
+    @apply absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    animation: particle-flow 2s infinite linear;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+  }
+
+  .prose-resume {
+    @apply font-serif leading-relaxed text-slate-800;
+  }
+  
+  .prose-resume h1 { @apply text-3xl font-bold mb-6 border-b-2 border-slate-900 pb-2 uppercase tracking-tight; }
+  .prose-resume h2 { @apply text-xl font-bold mt-8 mb-4 border-b border-slate-200 pb-1 uppercase tracking-wide; }
+  .prose-resume h3 { @apply text-lg font-bold mt-4 mb-2; }
+  .prose-resume p { @apply mb-3; }
+  .prose-resume ul { @apply list-disc list-outside ml-5 mb-4 space-y-1; }
+  .prose-resume li { @apply pl-1; }
+  .prose-resume strong { @apply font-bold text-slate-900; }
+}
+
+.no-print {
+  @media print {
+    display: none !important;
+  }
+}
+
+.print-area {
+  @media print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+  }
+}

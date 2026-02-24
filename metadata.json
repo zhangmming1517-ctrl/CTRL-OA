@@ -1,0 +1,7 @@
+{
+  "name": "CTRL OC",
+  "description": "A resume builder that starts from your raw experiences and tailors them to specific job descriptions using AI.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
